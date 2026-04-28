@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tmart - Album TREASURE</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #0d0d0d;
+        color: white;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: #111;
+    }
+
+    header h1 {
+        color: #00e5ff;
+    }
+
+    nav a {
+        margin: 0 10px;
+        text-decoration: none;
+        color: white;
+    }
+
+    nav a:hover {
+        color: #00e5ff;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 100px 20px;
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                    url('https://i.imgur.com/N5uCbDu.jpg') center/cover;
+    }
+
+    .hero h2 {
+        font-size: 40px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        background-color: #00e5ff;
+        color: black;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .products {
+        padding: 40px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .product {
+        background-color: #1a1a1a;
+        padding: 15px;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+    .product img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .cart {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #00e5ff;
+        color: black;
+        padding: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #111;
+        margin-top: 40px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Tmart</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Produk</a>
+        <a href="#">Kategori</a>
+        <a href="#">Keranjang</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Selamat Datang di Tmart</h2>
+    <p>Tempat terbaik beli album TREASURE</p>
+    <button class="btn">Belanja Sekarang</button>
+</div>
+
+<div class="products">
+    <h2>Produk Unggulan</h2>
+    <div class="product-grid">
+
+        <div class="product">
+            <img src="album 3.jpeg">
+            <h3>The Second Step: Chapter One </h3>
+            <p>Rp250.000</p>
+            <button class="btn" onclick="addToCart('Treasure Effect',250000)">Tambah ke Keranjang</button>
+        </div>
+
+        <div class="product">
+            <img src="album1.jpeg">
+            <h3>Album TREASURE - THE FIRST STEP : CHAPTER ONE</h3>
+            <p>Rp230.000</p>
+            <button class="btn" onclick="addToCart('Chapter One',230000)">Tambah ke Keranjang</button>
+        </div>
+
+        <div class="product">
+            <img src="album a2a.jpeg">
+            <h3>TREASURE - 3rd Mini Album [ LOVE PULSE ]</h3>
+            <p>Rp240.000</p>
+            <button class="btn" onclick="addToCart('Chapter Two',240000)">Tambah ke Keranjang</button>
+        </div>
+
+        <div class="product">
+            <img src="album 4.jpeg">
+            <h3>THE SECOND STEP : CHAPTER TWO - EP </h3>
+            <p>Rp270.000</p>
+            <button class="btn" onclick="addToCart('Reboot',270000)">Tambah ke Keranjang</button>
+        </div>
+
+    </div>
+</div>
+
+<div class="cart" onclick="checkout()">
+    🛒 Keranjang (<span id="count">0</span>)
+</div>
+
+<footer>
+    <p>Kontak: 083128663906</p>
+    <p>&copy; 2026 Tmart Store</p>
+</footer>
+
+<script>
+    let cart = [];
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        document.getElementById("count").innerText = cart.length;
+        alert(name + " ditambahkan ke keranjang!");
+    }
+
+    function checkout() {
+        if(cart.length === 0){
+            alert("Keranjang kosong!");
+            return;
+        }
+
+        let message = "Halo, saya ingin membeli:%0A";
+        let total = 0;
+
+        cart.forEach(item => {
+            message += "- " + item.name + " (Rp" + item.price + ")%0A";
+            total += item.price;
+        });
+
+        message += "%0ATotal: Rp" + total;
+
+        let phone = "083128663906"; // ganti dengan nomor WA kamu
+        let url = "https://wa.me/" + phone + "?text=" + message;
+
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>
